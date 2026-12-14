@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Brew — Cold Brew Coffee &amp; Brew Buddy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=10" />
+</head>
+<body>
+  <div class="offer-banner" id="offerBanner" role="region" aria-label="Active promotional offer" hidden>
+    <div class="offer-inner">
+      <span class="offer-title" id="offerBannerTitle"></span>
+      <span class="offer-code-wrap">
+        Code <strong class="offer-code" id="offerBannerCode"></strong>
+        <button type="button" class="offer-copy-btn" id="copyBannerCodeBtn">Copy Coupon</button>
+      </span>
+      <span class="offer-note" id="offerBannerNote"></span>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand-link" id="brandHomeLink" href="#dashboard" data-nav="dashboard">
+        <span>Daily Brew</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <button type="button" class="nav-btn active" data-nav="dashboard">Home</button>
+        <button type="button" class="nav-btn" data-nav="products">Shop</button>
+        <button type="button" class="nav-btn" data-nav="offers">Offers</button>
+        <button type="button" class="nav-btn" data-nav="chat">Brew Buddy</button>
+        <button type="button" class="nav-btn" data-nav="about">About</button>
+      </nav>
+
+      <div class="header-utilities">
+        <button type="button" class="btn-secondary header-chat-btn" id="headerChatBtn">Brew Buddy</button>
+        <button type="button" class="btn-secondary header-auth-btn" id="headerAuthBtn">Sign In</button>
+        <button type="button" class="btn-secondary header-orders-btn" id="headerOrdersBtn" hidden>My Orders</button>
+        <button type="button" class="btn-secondary header-logout-btn" id="headerLogoutBtn" hidden>Log Out</button>
+        <button type="button" class="cart-nav-btn" id="cartToggleBtn" aria-label="Open cart" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span>Cart (<span id="cartCount">0</span>)</span>
+        </button>
+        <button type="button" class="nav-toggle-btn" id="navToggleBtn" aria-label="Toggle navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" hidden>
+    <div class="cart-drawer-inner">
+      <div class="cart-drawer-header">
+        <h2>Your Cart</h2>
+        <button type="button" class="qty-btn" id="closeCartBtn" aria-label="Close cart">×</button>
+      </div>
+      <p class="cart-account-note" id="cartAccountNote">Sign in or create an account when you proceed to checkout.</p>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer" id="cartFooter" hidden>
+        <div class="cart-total-row">
+          <span>Subtotal</span>
+          <strong id="cartSubtotal">₹0</strong>
+        </div>
+        <div class="cart-footer-actions">
+          <button type="button" class="btn-primary" id="checkoutBtn">Proceed to Checkout</button>
+          <button type="button" class="btn-secondary" id="clearCartBtn">Clear Cart</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="unified-main">
+    <!-- 1. HOME / DASHBOARD -->
+    <section class="page-view" id="view-dashboard" aria-label="Home">
+      <div class="editorial-hero">
+        <div class="hero-copy">
+          <span class="eyebrow-label">Small-Batch Arabica · Ships Across India</span>
+          <h1 class="hero-title">Good Coffee. Better Mornings.</h1>
+          <p class="hero-lead">
+            Discover smooth, refreshing cold brew crafted to make every coffee moment better.
+            Cold-steeped for 16 hours with zero preservatives and zero added sugar.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" id="heroShopBtn">Explore Coffee</button>
+            <button type="button" class="btn-secondary" id="heroChatBtn">Meet Brew Buddy</button>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img
+            src="assets/hero-cold-brew.jpg"
+            alt="Daily Brew Cold Brew amber glass bottle beside a crystal glass of iced cold brew"
+            class="hero-photo"
+          />
+        </div>
+      </div>
+
+      <section class="editorial-section">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow-label">Signature Collection</span>
+            <h2 class="section-heading">Featured Cold Brews</h2>
+          </div>
+          <button type="button" class="text-link-btn" id="dashboardSeeAllBtn">View Collection →</button>
+        </div>
+        <div class="featured-grid" id="dashboardProductsGrid"></div>
+      </section>
+
+      <section class="editorial-section promo-band">
+        <div class="promo-band-lead">
+          <img
+            src="assets/classic-cold-brew.jpg"
+            alt="Daily Brew Classic Cold Brew 200 ml bottle"
+            class="promo-band-photo"
+          />
+          <div class="promo-band-copy">
+            <span class="eyebrow-light">Limited Promotion</span>
+            <h2>Enjoy More Daily Brew</h2>
+            <p id="dashboardOfferStatus"></p>
+          </div>
+        </div>
+        <div class="promo-band-actions">
+          <div class="offer-card-code-row" id="dashboardOfferCodeRow" hidden>
+            <strong class="offer-code-box" id="dashboardOfferCode"></strong>
+            <button type="button" class="btn-inverse" id="dashboardCopyOfferBtn">Copy Coupon</button>
+          </div>
+          <button type="button" class="btn-outline-white" id="dashboardViewOffersBtn">Offer Details</button>
+        </div>
+      </section>
+
+      <section class="editorial-section split-story">
+        <div class="split-media">
+          <img
+            src="assets/craft-steep.jpg"
+            alt="Coarse-ground Arabica beans in a ceramic scoop beside a glass cold-brew carafe"
+            class="story-photo"
+          />
+        </div>
+        <div class="split-copy">
+          <span class="eyebrow-label">The Daily Brew Standard</span>
+          <h2 class="section-heading">Patience in Every Bottle</h2>
+          <p>
+            Unlike hot coffee chilled over ice, real cold brew never touches heat. Coarse-ground Indian
+            Arabica steeps gently in cold water for 16 hours before being strained and bottled fresh.
+          </p>
+          <p>
+            Whether you take it black over ice or softened with milk, the finish stays crisp and clean.
+          </p>
+          <button type="button" class="btn-secondary" id="dashboardAboutBtn">Read Our Story</button>
+        </div>
+      </section>
+
+      <section class="editorial-section split-story">
+        <div class="split-copy">
+          <span class="eyebrow-label">Customer Support</span>
+          <h2 class="section-heading">Your coffee companion, always ready to help.</h2>
+          <p>
+            Ask Brew Buddy about home brewing ratios, shelf life after opening, caffeine content, active
+            codes, or order assistance in English or Hinglish.
+          </p>
+          <button type="button" class="btn-primary" id="dashboardOpenChatBtn">Chat with Brew Buddy</button>
+        </div>
+        <div class="split-media">
+          <img
+            src="assets/beans-macro.jpg"
+            alt="Roasted Indian Arabica coffee beans beside an iced cold brew glass"
+            class="story-photo"
+          />
+        </div>
+      </section>
+
+      <section class="editorial-section">
+        <span class="eyebrow-label">Community Notes</span>
+        <h2 class="section-heading">What Customers Say</h2>
+        <div class="reviews-grid" id="dashboardReviewsGrid"></div>
+      </section>
+    </section>
+
+    <!-- 2. SHOP (Listing + Product Detail) -->
+    <section class="page-view" id="view-products" aria-label="Shop" hidden>
+      <div id="shopListingSection">
+        <div class="collection-header">
+          <span class="eyebrow-label" id="shopProductCount">2 Products</span>
+          <h1 class="collection-title">Cold Brews</h1>
+          <p class="collection-lead">
+            Small-batch, 16-hour cold-steeped Arabica packs crafted for smooth mornings and focused afternoons.
+          </p>
+        </div>
+        <div class="shop-grid" id="shopProductsGrid"></div>
+      </div>
+
+      <div class="product-detail-wrap" id="productDetailWrap" hidden>
+        <div class="detail-topbar">
+          <button type="button" class="text-link-btn" id="backToShopBtn">← Back to All Coffees</button>
+          <div class="product-switcher" id="productSwitcher" role="tablist" aria-label="Switch product"></div>
+        </div>
+
+        <section class="error-card" id="productErrorState" role="alert" hidden>
+          <h2 id="productErrorTitle"></h2>
+          <p id="productErrorMessage"></p>
+        </section>
+
+        <div class="product-shell" id="productContent" hidden>
+          <section class="detail-hero-grid">
+            <div class="detail-media-col">
+              <div class="detail-main-frame">
+                <img
+                  id="productMainImage"
+                  src="assets/classic-cold-brew.jpg"
+                  alt="Daily Brew Classic Cold Brew"
+                  class="detail-main-photo"
+                />
+              </div>
+              <div class="detail-thumbs" id="productGallery" aria-label="Product image gallery"></div>
+            </div>
+
+            <div class="detail-buy-col">
+              <span class="eyebrow-label" id="productBadge"></span>
+              <h2 class="detail-title" id="productName"></h2>
+              <p class="detail-subtitle" id="productSubtitle"></p>
+              <p class="detail-pack-info" id="packInfo"></p>
+
+              <div class="price-row">
+                <span class="price-selling" id="productPrice"></span>
+                <span class="price-mrp" id="productMrp"></span>
+                <span class="price-discount" id="productDiscount"></span>
+              </div>
+
+              <p class="detail-description" id="productDescription"></p>
+
+              <div class="purchase-controls">
+                <div class="qty-picker" aria-label="Quantity selector">
+                  <button type="button" class="qty-btn" id="qtyDec" aria-label="Decrease quantity">−</button>
+                  <span class="qty-value" id="qtyValue">1</span>
+                  <button type="button" class="qty-btn" id="qtyInc" aria-label="Increase quantity">+</button>
+                </div>
+                <button type="button" class="btn-primary add-cart-btn" id="addToCartBtn"></button>
+              </div>
+              <p class="cart-feedback" id="cartFeedback" role="status" hidden></p>
+            </div>
+          </section>
+
+          <section class="detail-block">
+            <h3 class="detail-block-title">Product Benefits</h3>
+            <div class="benefits-grid" id="benefitsList"></div>
+          </section>
+
+          <section class="detail-block two-col">
+            <div class="detail-subblock">
+              <h3 class="detail-block-title">Ingredients</h3>
+              <ul class="bullet-list" id="ingredientsList"></ul>
+              <p class="nutrition-note" id="nutritionNote"></p>
+            </div>
+            <div class="detail-subblock">
+              <h3 class="detail-block-title">How to Serve</h3>
+              <ol class="step-list" id="serveList"></ol>
+            </div>
+          </section>
+
+          <section class="detail-block">
+            <h3 class="detail-block-title">Frequently Asked Questions</h3>
+            <div class="faq-list" id="faqList"></div>
+          </section>
+
+          <section class="detail-block">
+            <h3 class="detail-block-title">Customer Reviews</h3>
+            <div class="reviews-grid" id="reviewsList"></div>
+            <div class="review-compose-box" id="reviewComposeBox">
+              <h4>Write a Review</h4>
+              <p class="review-auth-hint" id="reviewAuthHint">Sign in to share a verified review.</p>
+              <div class="flow-alert" id="reviewFeedback" role="alert" hidden></div>
+              <form id="reviewForm" class="stack-form" novalidate hidden>
+                <div class="form-field">
+                  <label for="reviewRating">Rating</label>
+                  <select id="reviewRating" required>
+                    <option value="5">5 / 5 — Excellent</option>
+                    <option value="4">4 / 5 — Very Good</option>
+                    <option value="3">3 / 5 — Good</option>
+                    <option value="2">2 / 5 — Fair</option>
+                    <option value="1">1 / 5 — Needs Work</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="reviewComment">Your Review</label>
+                  <textarea id="reviewComment" rows="3" maxlength="500" placeholder="Share your thoughts on this cold brew..." required></textarea>
+                </div>
+                <div>
+                  <button type="submit" class="btn-primary" id="reviewSubmitBtn">Submit Review</button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OFFERS -->
+    <section class="page-view" id="view-offers" aria-label="Offers" hidden>
+      <div class="collection-header">
+        <span class="eyebrow-label">Seasonal &amp; Ongoing</span>
+        <h1 class="collection-title">Offers &amp; Savings</h1>
+        <p class="collection-lead">
+          Promotions are loaded from our offer configuration and verified against today's date in India Standard Time.
+        </p>
+      </div>
+
+      <div class="offers-layout">
+        <article class="offer-feature-card">
+          <span class="offer-status-pill" id="offerPageStatusBadge"></span>
+          <h2 id="offerPageTitle"></h2>
+          <p id="offerPageNote"></p>
+          <p class="offer-dates" id="offerPageDates"></p>
+          <div class="offer-code-action" id="offerPageCodeWrap">
+            <span>Coupon Code: <strong class="offer-code-box" id="offerPageCode"></strong></span>
+            <button type="button" class="btn-inverse" id="offerPageCopyBtn">Copy Coupon</button>
+          </div>
+          <p class="offer-disclaimer">
+            Promo codes are validated server-side at checkout on a live store.
+          </p>
+          <div>
+            <button type="button" class="btn-outline-white" id="offerShopBtn">Shop Eligible Cold Brews</button>
+          </div>
+        </article>
+
+        <article class="offer-info-card">
+          <img
+            src="assets/hero-cold-brew.jpg"
+            alt="Daily Brew Cold Brew bottle and chilled iced coffee glass"
+            class="offer-info-photo"
+          />
+          <h2>Everyday Value</h2>
+          <p>
+            Every 6-pack includes built-in pack savings versus MRP, and orders above ₹499 ship free across India.
+          </p>
+          <p>
+            Monthly Subscribe &amp; Save plans offer 10% off Cold Brew 6-packs with flexible skip, pause, or cancel options.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. BREW BUDDY CHAT (Part B) -->
+    <section class="page-view chat-view" id="view-chat" aria-label="Brew Buddy Chat" hidden>
+      <div class="app-shell">
+        <aside class="sidebar" id="sidebar" aria-label="Brew Buddy guide">
+          <div class="sidebar-top">
+            <div>
+              <p class="sidebar-brand">Brew Buddy</p>
+              <p class="sidebar-tagline">Your coffee companion, always ready to help.</p>
+            </div>
+            <button type="button" class="btn-outline-white mobile-close-btn" id="closeSidebarBtn" aria-label="Close suggestions">
+              ×
+            </button>
+          </div>
+
+          <div class="sidebar-media">
+            <img
+              src="assets/craft-steep.jpg"
+              alt="Coarse-ground Arabica beans and cold brew carafe"
+              class="sidebar-photo"
+            />
+          </div>
+
+          <div class="sidebar-section">
+            <h2 class="sidebar-heading">Suggested Questions</h2>
+            <div class="quick-prompts" id="quickPrompts">
+              <button type="button" class="prompt-chip" data-prompt="How do I make cold brew at home?">
+                How do I make cold brew at home?
+              </button>
+              <button type="button" class="prompt-chip" data-prompt="cold brew khulne ke baad kitne din chalega?">
+                cold brew khulne ke baad kitne din chalega?
+              </button>
+              <button type="button" class="prompt-chip" data-prompt="My order hasn't arrived.">
+                My order hasn't arrived.
+              </button>
+              <button type="button" class="prompt-chip" data-prompt="Do you have any discount code?">
+                Do you have any discount code?
+              </button>
+              <button type="button" class="prompt-chip" data-prompt="Is it okay to drink coffee during pregnancy?">
+                Is it okay to drink coffee during pregnancy?
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="chat-panel">
+          <div class="chat-header">
+            <div class="header-left">
+              <button type="button" class="btn-secondary mobile-menu-btn" id="openSidebarBtn" aria-label="Open suggestions">
+                Suggestions
+              </button>
+              <div>
+                <h1 class="header-title">Brew Buddy</h1>
+                <p class="header-subtitle">Your coffee companion, always ready to help.</p>
+              </div>
+            </div>
+
+            <div class="header-actions">
+              <span class="status-badge" aria-label="Online status">
+                <span class="status-dot" aria-hidden="true"></span>
+                Online
+              </span>
+              <button type="button" class="btn-outline-white" id="clearChatBtn">
+                Clear Chat
+              </button>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chatMessages" aria-live="polite" aria-label="Conversation">
+          </div>
+
+          <div class="error-banner" id="errorBanner" role="alert" hidden></div>
+
+          <div class="chat-composer">
+            <form id="chatForm" class="composer-form" novalidate>
+              <label for="messageInput" class="sr-only">Ask Brew Buddy a question</label>
+              <textarea
+                id="messageInput"
+                class="composer-input"
+                rows="1"
+                maxlength="2000"
+                placeholder="Ask about brewing, storage, caffeine, offers, or your order..."
+              ></textarea>
+              <button type="submit" class="btn-primary send-btn" id="sendBtn" aria-label="Send message">
+                <span>Send</span>
+              </button>
+            </form>
+            <p class="composer-hint">Press Enter to send, Shift + Enter for a new line.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ABOUT -->
+    <section class="page-view" id="view-about" aria-label="About Daily Brew" hidden>
+      <div class="collection-header">
+        <span class="eyebrow-label">Our Story</span>
+        <h1 class="collection-title">Crafted for Calm, Focused Mornings</h1>
+        <p class="collection-lead">
+          Daily Brew is a specialty D2C coffee brand dedicated to clean ingredients, patient cold extraction, and honest customer care.
+        </p>
+      </div>
+
+      <div class="about-stories">
+        <article class="split-story">
+          <div class="split-media">
+            <img
+              src="assets/beans-macro.jpg"
+              alt="Freshly roasted Indian Arabica coffee beans beside an iced cold brew glass"
+              class="story-photo"
+            />
+          </div>
+          <div class="split-copy">
+            <span class="eyebrow-label">Coffee Philosophy</span>
+            <h2 class="section-heading">100% Arabica, Cold-Steeped</h2>
+            <p>
+              We start with single-origin Indian Arabica beans ground coarse for clarity and steeped for 16 hours in cold filtered water. The result is naturally sweet, low-acid cold brew bottled with zero preservatives and zero added sugar.
+            </p>
+            <p>
+              Alongside our 200 ml × 6 Cold Brew packs, we roast 250 g specialty beans (whole bean, coarse, and medium grind) and craft everyday instant coffee.
+            </p>
+          </div>
+        </article>
+
+        <article class="split-story split-reverse">
+          <div class="split-media">
+            <img
+              src="assets/hero-cold-brew.jpg"
+              alt="Daily Brew cold brew served chilled over ice"
+              class="story-photo"
+            />
+          </div>
+          <div class="split-copy">
+            <span class="eyebrow-label">Customer Experience</span>
+            <h2 class="section-heading">Transparent &amp; Dependable</h2>
+            <p>
+              Orders ship within 1–2 business days and deliver in 3–7 business days across India. Every bottle is meant to be kept chilled at 2–6°C and enjoyed within 7 days of opening.
+            </p>
+            <ul class="bullet-list">
+              <li>Support: Available directly via Brew Buddy chat</li>
+              <li>Hours: Mon–Sat, 9:00 AM – 6:00 PM IST</li>
+              <li>Headquarters: Bengaluru, India</li>
+            </ul>
+            <div>
+              <button type="button" class="btn-primary" id="aboutChatBtn">Ask Brew Buddy</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. AUTHENTICATION (Login & Register) -->
+    <section class="page-view" id="view-auth" aria-label="Customer Sign In and Registration" hidden>
+      <div class="auth-shell">
+        <aside class="auth-showcase">
+          <div class="auth-showcase-media">
+            <img
+              src="assets/beans-macro.jpg"
+              alt="Roasted Indian Arabica beans beside an iced cold brew glass"
+              class="auth-showcase-photo"
+            />
+          </div>
+          <div class="auth-showcase-body">
+            <span class="eyebrow-light">Daily Brew Member Club</span>
+            <h2>Crafted Cold Brew, Delivered Fresh.</h2>
+            <p>
+              Sign in or create an account to save delivery details, track your orders in real time, and share verified tasting notes.
+            </p>
+            <ul class="auth-perks">
+              <li>Saved cart &amp; one-step checkout</li>
+              <li>Live order history &amp; tracking</li>
+              <li>Verified customer reviews</li>
+            </ul>
+          </div>
+        </aside>
+
+        <div class="auth-panel">
+          <div class="auth-topbar">
+            <span class="eyebrow-label">Customer Account</span>
+            <button type="button" class="text-link-btn" id="authBackBtn">← Back to Shop</button>
+          </div>
+
+          <div class="auth-panel-head">
+            <h1 class="auth-title" id="authHeading">Sign In</h1>
+            <p class="flow-subtext" id="authContextNote">
+              Sign in with your email and password to continue.
+            </p>
+          </div>
+
+          <div class="flow-alert" id="authFeedback" role="alert" hidden></div>
+
+          <form id="loginForm" class="stack-form" novalidate>
+            <div class="form-field">
+              <label for="loginEmail">Email Address</label>
+              <input id="loginEmail" type="email" autocomplete="email" placeholder="Enter your email address" required />
+            </div>
+            <div class="form-field">
+              <label for="loginPassword">Password</label>
+              <div class="password-input-wrap">
+                <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+                <button type="button" class="pwd-toggle-btn" id="toggleLoginPwd" aria-label="Show password">Show</button>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary auth-submit-btn" id="loginSubmitBtn">Sign In &amp; Continue</button>
+            <p class="auth-switch-row">
+              New to Daily Brew?
+              <button type="button" class="text-link-btn" id="switchToRegisterLink">Create an account</button>
+            </p>
+          </form>
+
+          <form id="registerForm" class="stack-form" novalidate hidden>
+            <div class="form-field">
+              <label for="registerName">Full Name</label>
+              <input id="registerName" type="text" autocomplete="name" placeholder="Enter your full name" required />
+            </div>
+            <div class="form-field">
+              <label for="registerEmail">Email Address</label>
+              <input id="registerEmail" type="email" autocomplete="email" placeholder="Enter your email address" required />
+            </div>
+            <div class="form-field">
+              <label for="registerPassword">Password (minimum 6 characters)</label>
+              <div class="password-input-wrap">
+                <input id="registerPassword" type="password" autocomplete="new-password" placeholder="Create a password" required />
+                <button type="button" class="pwd-toggle-btn" id="toggleRegisterPwd" aria-label="Show password">Show</button>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary auth-submit-btn" id="registerSubmitBtn">Create Account &amp; Continue</button>
+            <p class="auth-switch-row">
+              Already have an account?
+              <button type="button" class="text-link-btn" id="switchToLoginLink">Sign in</button>
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CHECKOUT -->
+    <section class="page-view" id="view-checkout" aria-label="Checkout" hidden>
+      <div class="flow-header-bar">
+        <div>
+          <span class="eyebrow-label">Secure Checkout</span>
+          <h1 class="section-heading">Delivery Details</h1>
+        </div>
+        <button type="button" class="btn-secondary" id="checkoutBackToShopBtn">← Continue Shopping</button>
+      </div>
+
+      <div class="checkout-grid">
+        <form id="checkoutForm" class="flow-card stack-form" novalidate>
+          <p class="checkout-user-pill" id="checkoutUserBanner"></p>
+          <div class="flow-alert" id="checkoutError" role="alert" hidden></div>
+
+          <div class="form-field">
+            <label for="checkoutName">Recipient Full Name</label>
+            <input id="checkoutName" type="text" autocomplete="name" placeholder="Full name" required />
+          </div>
+
+          <div class="form-row-two">
+            <div class="form-field">
+              <label for="checkoutPhone">Mobile Number</label>
+              <input id="checkoutPhone" type="tel" autocomplete="tel" placeholder="10-digit mobile number" required />
+            </div>
+            <div class="form-field">
+              <label for="checkoutPincode">PIN Code</label>
+              <input id="checkoutPincode" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit PIN code" required />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="checkoutAddress">Street Address</label>
+            <input id="checkoutAddress" type="text" autocomplete="street-address" placeholder="House / Flat, Street, Landmark" required />
+          </div>
+
+          <div class="form-row-two">
+            <div class="form-field">
+              <label for="checkoutCity">City</label>
+              <input id="checkoutCity" type="text" autocomplete="address-level2" placeholder="Enter your city" required />
+            </div>
+            <div class="form-field">
+              <label for="checkoutCoupon">Promo Code (optional)</label>
+              <input id="checkoutCoupon" type="text" placeholder="Enter promo code" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary checkout-submit-btn" id="placeOrderBtn">Place Order</button>
+        </form>
+
+        <aside class="flow-card checkout-summary-card" aria-label="Order summary">
+          <h2>Order Summary</h2>
+          <div class="checkout-items" id="checkoutSummaryItems"></div>
+          <div class="summary-totals">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <strong id="checkoutSubtotal">₹0</strong>
+            </div>
+            <div class="summary-row" id="checkoutDiscountRow" hidden>
+              <span>Promo Discount</span>
+              <strong id="checkoutDiscount">−₹0</strong>
+            </div>
+            <div class="summary-row summary-grand-total">
+              <span>Total Payable</span>
+              <strong id="checkoutTotal">₹0</strong>
+            </div>
+          </div>
+          <p class="summary-shipping-note">
+            Ships within 1–2 business days · Kept chilled at 2–6°C.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 8. ORDER CONFIRMATION -->
+    <section class="page-view" id="view-confirmation" aria-label="Order Confirmation" hidden>
+      <div class="flow-container">
+        <div class="flow-card confirmation-card">
+          <span class="eyebrow-label">Order Confirmed</span>
+          <h1 class="section-heading">Thank You for Your Order</h1>
+          <p class="flow-subtext">
+            Your cold brew order has been saved. Reference ID: <strong id="confirmationRef"></strong>
+          </p>
+
+          <div class="confirmation-meta">
+            <div>
+              <h3>Customer</h3>
+              <p id="confirmationEmail"></p>
+            </div>
+            <div>
+              <h3>Delivering To</h3>
+              <p id="confirmationAddress"></p>
+            </div>
+          </div>
+
+          <div class="confirmation-items" id="confirmationItems"></div>
+
+          <div class="summary-totals">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <strong id="confirmationSubtotal">₹0</strong>
+            </div>
+            <div class="summary-row" id="confirmationDiscountRow" hidden>
+              <span>Promo Discount</span>
+              <strong id="confirmationDiscount">−₹0</strong>
+            </div>
+            <div class="summary-row summary-grand-total">
+              <span>Total Paid / Confirmed</span>
+              <strong id="confirmationTotal">₹0</strong>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-primary" id="confirmationOrdersBtn">View Order History</button>
+            <button type="button" class="btn-secondary" id="confirmationShopBtn">Continue Shopping</button>
+            <button type="button" class="btn-secondary" id="confirmationChatBtn">Ask Brew Buddy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. ORDER HISTORY -->
+    <section class="page-view" id="view-orders" aria-label="Order History" hidden>
+      <div class="flow-header-bar">
+        <div>
+          <span class="eyebrow-label">Your Account</span>
+          <h1 class="section-heading">Order History</h1>
+        </div>
+        <button type="button" class="btn-secondary" id="ordersBackToShopBtn">← Continue Shopping</button>
+      </div>
+      <div class="orders-history-list" id="ordersList"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-beans" aria-hidden="true">
+      <svg class="coffee-bean bean-1" viewBox="0 0 36 48" width="24" height="32" fill="none">
+        <ellipse cx="18" cy="24" rx="14" ry="20" stroke="currentColor" stroke-width="2" />
+        <path d="M18 5C14 14 22 24 18 43" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+      <svg class="coffee-bean bean-2" viewBox="0 0 36 48" width="20" height="28" fill="none">
+        <ellipse cx="18" cy="24" rx="14" ry="20" stroke="currentColor" stroke-width="2" />
+        <path d="M18 5C14 14 22 24 18 43" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+      <svg class="coffee-bean bean-3" viewBox="0 0 36 48" width="26" height="34" fill="none">
+        <ellipse cx="18" cy="24" rx="14" ry="20" stroke="currentColor" stroke-width="2" />
+        <path d="M18 5C14 14 22 24 18 43" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+      <svg class="coffee-bean bean-4" viewBox="0 0 36 48" width="22" height="30" fill="none">
+        <ellipse cx="18" cy="24" rx="14" ry="20" stroke="currentColor" stroke-width="2" />
+        <path d="M18 5C14 14 22 24 18 43" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </div>
+    <div class="footer-inner">
+      <div class="footer-brand-col">
+        <p class="footer-logo">Daily Brew</p>
+        <p class="footer-desc">
+          Small-batch 16-hour cold brew coffee crafted from 100% Arabica beans with zero preservatives.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-heading">Explore</p>
+        <ul class="footer-links">
+          <li><button type="button" class="footer-link-btn" data-footer-nav="dashboard">Home</button></li>
+          <li><button type="button" class="footer-link-btn" data-footer-nav="products">Shop</button></li>
+          <li><button type="button" class="footer-link-btn" data-footer-nav="offers">Offers</button></li>
+          <li><button type="button" class="footer-link-btn" data-footer-nav="chat">Brew Buddy</button></li>
+          <li><button type="button" class="footer-link-btn" data-footer-nav="about">About</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-heading">Cold Brews</p>
+        <ul class="footer-links">
+          <li><button type="button" class="footer-link-btn" data-footer-product="classic-cold-brew">Classic Cold Brew</button></li>
+          <li><button type="button" class="footer-link-btn" data-footer-product="hazelnut-cold-brew">Hazelnut Cold Brew</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-heading">Support</p>
+        <ul class="footer-links">
+          <li>Brew Buddy Live Support</li>
+          <li>Mon–Sat · 9 AM – 6 PM IST</li>
+          <li>Bengaluru, India</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Daily Brew. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="app.js?v=10"></script>
+</body>
+</html>

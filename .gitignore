@@ -1,0 +1,11 @@
+.env
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+# baseline.py run directly writes here; official results live in eval/results/
+/results_baseline.json
+# aborted evaluation runs (debug output only)
+eval/results/*_failed.json
+# local customer auth & order sqlite database
+*.db

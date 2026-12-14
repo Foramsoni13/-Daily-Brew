@@ -1,0 +1,62 @@
+{
+  "slug": "classic-cold-brew",
+  "name": "Daily Brew Classic Cold Brew, 200 ml × 6 pack",
+  "subtitle": "100% Arabica · 16-Hour Cold Steep · Zero Added Sugar",
+  "badge": "Bestseller",
+  "bottleLabel": "CLASSIC",
+  "image": "assets/classic-cold-brew.jpg",
+  "gallery": [
+    "assets/classic-cold-brew.jpg",
+    "assets/hero-cold-brew.jpg",
+    "assets/craft-steep.jpg",
+    "assets/beans-macro.jpg"
+  ],
+  "price": 540,
+  "mrp": 600,
+  "currency": "₹",
+  "pack_info": "6 × 200 ml glass bottles (1,200 ml total)",
+  "description": "Smooth, low-acid 100% Indian Arabica cold brew, steeped 16 hours in cold water with zero added sugar.",
+  "benefits": [
+    {
+      "title": "16-Hour Cold Extraction",
+      "detail": "Slow cold steeping brings out natural chocolatey sweetness with noticeably lower bitterness than hot-brewed coffee."
+    },
+    {
+      "title": "Zero Added Sugar or Preservatives",
+      "detail": "Only roasted 100% Arabica coffee and purified water—clean everyday energy at ~150 mg caffeine per 200 ml bottle."
+    },
+    {
+      "title": "Ready to Drink Anywhere",
+      "detail": "Grab a chilled 200 ml bottle straight from the fridge—no grinder, brewer, or wait time required."
+    }
+  ],
+  "ingredients": [
+    "Filtered water",
+    "100% Arabica roasted coffee beans (coarse-ground cold extraction)"
+  ],
+  "nutrition_note": "Approximate caffeine: ~150 mg per 200 ml bottle. Keep refrigerated at 2–6°C. Once opened, finish within 7 days.",
+  "how_to_serve": [
+    "Chill the bottle at 2–6°C before opening.",
+    "Shake gently and pour over a tall glass of ice.",
+    "Enjoy black, or splash in cold milk or water if you prefer a milder cup. Do not heat the bottle in a microwave."
+  ],
+  "faqs": [
+    {
+      "q": "How long does Classic Cold Brew last after opening?",
+      "a": "Keep refrigerated at 2–6°C and finish within 7 days of opening. Unopened bottles stay fresh until the best-before date on the label when refrigerated."
+    },
+    {
+      "q": "How much caffeine is in one 200 ml bottle?",
+      "a": "Each 200 ml bottle of Daily Brew Classic Cold Brew contains about 150 mg of caffeine."
+    },
+    {
+      "q": "Does Classic Cold Brew contain sugar or preservatives?",
+      "a": "No. Classic Cold Brew has zero added sugar and is bottled without preservatives."
+    },
+    {
+      "q": "Can I heat the cold brew bottle in a microwave?",
+      "a": "No, do not heat the bottle in a microwave. Daily Brew cold brew is crafted to be served chilled over ice."
+    }
+  ],
+  "reviews": []
+}

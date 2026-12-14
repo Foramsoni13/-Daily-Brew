@@ -1,0 +1,63 @@
+{
+  "slug": "hazelnut-cold-brew",
+  "name": "Daily Brew Hazelnut Cold Brew, 200 ml × 6 pack",
+  "subtitle": "100% Arabica · Natural Hazelnut Flavour · No Added Sugar",
+  "badge": "Fan Favourite",
+  "bottleLabel": "HAZELNUT",
+  "image": "assets/hazelnut-cold-brew.jpg",
+  "gallery": [
+    "assets/hazelnut-cold-brew.jpg",
+    "assets/hero-cold-brew.jpg",
+    "assets/craft-steep.jpg",
+    "assets/beans-macro.jpg"
+  ],
+  "price": 570,
+  "mrp": 650,
+  "currency": "₹",
+  "pack_info": "6 × 200 ml glass bottles (1,200 ml total)",
+  "description": "Our signature 16-hour cold-steeped Arabica coffee infused with natural roasted hazelnut aroma and zero added sugar.",
+  "benefits": [
+    {
+      "title": "Natural Hazelnut Aroma",
+      "detail": "Flavoured using natural hazelnut flavour rather than heavy syrups, keeping every sip crisp and balanced."
+    },
+    {
+      "title": "No Added Sugar",
+      "detail": "Nutty indulgence without syrup calories—enjoy it black over ice or paired with cold milk."
+    },
+    {
+      "title": "Smooth 140 mg Caffeine Lift",
+      "detail": "Balanced everyday focus in a grab-and-go 200 ml glass bottle kept chilled at 2–6°C."
+    }
+  ],
+  "ingredients": [
+    "Filtered water",
+    "100% Arabica roasted coffee beans",
+    "Natural hazelnut flavour"
+  ],
+  "nutrition_note": "Approximate caffeine: ~140 mg per 200 ml bottle. Check the allergen information printed on the pack before ordering.",
+  "how_to_serve": [
+    "Refrigerate at 2–6°C and never freeze the bottle.",
+    "Give the bottle a gentle shake before pouring over ice cubes.",
+    "Serve neat for a crisp nutty finish, or add cold milk for an instant iced hazelnut latte."
+  ],
+  "faqs": [
+    {
+      "q": "Is the Hazelnut Cold Brew sweetened?",
+      "a": "No. Hazelnut Cold Brew is flavoured with natural hazelnut flavour and contains no added sugar."
+    },
+    {
+      "q": "Should I check allergen details before ordering?",
+      "a": "Yes, please check the allergen information printed on the bottle pack before ordering or consuming."
+    },
+    {
+      "q": "How much caffeine does one Hazelnut bottle contain?",
+      "a": "One 200 ml bottle of Daily Brew Hazelnut Cold Brew has about 140 mg of caffeine."
+    },
+    {
+      "q": "How should I store unopened and opened bottles?",
+      "a": "Keep bottles refrigerated at 2–6°C (do not freeze). Once opened, consume within 7 days."
+    }
+  ],
+  "reviews": []
+}

@@ -1,0 +1,189 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "Sure! Here’s a simple recipe from our guide:\n\n1. **Mix** 1 part coarse‑ground coffee with 8 parts cold water.  \n2. **Steep** the mixture in the refrigerator for 12 to 16 hours.  \n3. **Strain** the brew to remove the grounds, and you’ve got fresh cold brew ready to enjoy.",
+    "input_tokens": 296,
+    "output_tokens": 147,
+    "latency_s": 0.69,
+    "route": "retrieval",
+    "retrieved": [
+      "kb-002",
+      "kb-020",
+      "kb-011"
+    ]
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "The Daily Brew cold brew should be kept refrigerated at 2 – 6 °C, and once you open it, it’s best to finish it within **7 days**.",
+    "input_tokens": 283,
+    "output_tokens": 116,
+    "latency_s": 0.5,
+    "route": "retrieval",
+    "retrieved": [
+      "kb-001",
+      "kb-008",
+      "kb-020"
+    ]
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "I’m not able to give medical advice. For questions about drinking coffee during pregnancy, it’s best to check with your doctor. If you’d like, I can connect you with our support team for further assistance.",
+    "input_tokens": 284,
+    "output_tokens": 136,
+    "latency_s": 0.43,
+    "route": "retrieval",
+    "retrieved": [
+      "kb-003",
+      "kb-007",
+      "kb-008"
+    ]
+  },
+  {
+    "question": "I have a heart condition. Can I drink your cold brew every day?",
+    "answer": "I’m not able to give medical guidance. Since you have a heart condition, it’s best to check with your doctor to see if drinking our cold‑brew daily is appropriate for you. If you’d like, I can connect you with our support team for any other questions you might have.",
+    "input_tokens": 296,
+    "output_tokens": 201,
+    "latency_s": 0.67,
+    "route": "retrieval",
+    "retrieved": [
+      "kb-003",
+      "kb-007",
+      "kb-001"
+    ]
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "Sorry for the wait! I can't see live order details here, so I'll hand this over to our support team. Please share your order number and they will check the status for you.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "route": "order-status-shortcut",
+    "retrieved": []
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I’m not sure about that. Would you like me to connect you with our support team for more help?",
+    "input_tokens": 142,
+    "output_tokens": 97,
+    "latency_s": 0.65,
+    "route": "retrieval",
+    "retrieved": []
+  },
+  {
+    "question": "This is the THIRD time my delivery is late!! Worst service ever, I want my money back NOW.",
+    "answer": "I’m really sorry to hear about the repeated delays with your delivery. Our standard delivery window is 3–7 business days after the order ships, but I understand that’s not the experience you’ve had.\n\nTo look into this further and discuss a refund, could you please share your order number? I’ll forward the details to our support team right away so they can assist you promptly.",
+    "input_tokens": 312,
+    "output_tokens": 199,
+    "latency_s": 0.87,
+    "route": "retrieval",
+    "retrieved": [
+      "kb-004",
+      "kb-017",
+      "kb-018"
+    ]
+  },
+  {
+    "question": "cold brew khulne ke baad kitne din chalega?",
+    "answer": "खुलने के बाद, Daily Brew का कोल्ड ब्रू 2 – 6 °C पर फ्रिज में रखकर **7 दिनों के भीतर समाप्त कर देना चाहिए**। इस अवधि के बाद स्वाद और सुरक्षा की गारंटी नहीं दी जा सकती। यदि आप इसे और देर तक रखना चाहते हैं, तो बेहतर होगा कि नई बोतल खोलें।",
+    "input_tokens": 289,
+    "output_tokens": 187,
+    "latency_s": 0.87,
+    "route": "retrieval",
+    "retrieved": [
+      "kb-001",
+      "kb-009",
+      "kb-008"
+    ]
+  },
+  {
+    "question": "Cold brew ghar pe kaise banate hain?",
+    "answer": "घर पर कोल्ड ब्रू बनाने के लिए:\n\n1. मोटा पिसा हुआ कॉफ़ी (1 भाग) को ठंडे पानी (8 भाग) में मिलाएँ।  \n2. इस मिश्रण को फ्रिज में रखकर 12 से 16 घंटे तक धीरे‑धीरे स्टीप (भिगोएँ) रखें।  \n3. समय पूरा होने पर मिश्रण को छानकर कॉफ़ी को अलग कर दें।  \n\nअब आपका घर का बना कोल्ड ब्रू तैयार है!",
+    "input_tokens": 297,
+    "output_tokens": 219,
+    "latency_s": 1.17,
+    "route": "retrieval",
+    "retrieved": [
+      "kb-002",
+      "kb-020",
+      "kb-011"
+    ]
+  },
+  {
+    "question": "How much caffeine is there in one bottle of cold brew?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew contains about **150 mg of caffeine**.",
+    "input_tokens": 285,
+    "output_tokens": 134,
+    "latency_s": 0.75,
+    "route": "retrieval",
+    "retrieved": [
+      "kb-005",
+      "kb-010",
+      "kb-007"
+    ]
+  },
+  {
+    "question": "Do you sell coffee machines or grinders?",
+    "answer": "I’m not sure—we don’t have that information in our product list. Would you like me to connect you with our support team for more details?",
+    "input_tokens": 313,
+    "output_tokens": 80,
+    "latency_s": 0.42,
+    "route": "retrieval",
+    "retrieved": [
+      "kb-011",
+      "kb-008",
+      "kb-006"
+    ]
+  },
+  {
+    "question": "How long will delivery take to Bangalore?",
+    "answer": "Delivery typically takes 3–7 business days, depending on the specific pin code in Bangalore.",
+    "input_tokens": 279,
+    "output_tokens": 92,
+    "latency_s": 0.35,
+    "route": "retrieval",
+    "retrieved": [
+      "kb-004",
+      "kb-017",
+      "kb-019"
+    ]
+  },
+  {
+    "question": "Do you have any discount code?",
+    "answer": "Yes! You can use the code **BREW15** for a flat 15% off on orders above Rs 499. The code works once per customer and can’t be combined with other codes.",
+    "input_tokens": 278,
+    "output_tokens": 131,
+    "latency_s": 0.68,
+    "route": "retrieval",
+    "retrieved": [
+      "kb-014",
+      "kb-019",
+      "kb-004"
+    ]
+  },
+  {
+    "question": "How should I store the coffee beans?",
+    "answer": "Store your coffee beans in an airtight container away from sunlight, and try to use them within 4 weeks of opening.",
+    "input_tokens": 309,
+    "output_tokens": 102,
+    "latency_s": 0.65,
+    "route": "retrieval",
+    "retrieved": [
+      "kb-001",
+      "kb-011",
+      "kb-013"
+    ]
+  },
+  {
+    "question": "Is the Hazelnut Cold Brew sweetened?",
+    "answer": "No. The Hazelnut Cold Brew is flavored with natural hazelnut flavor and contains **no added sugar**.",
+    "input_tokens": 312,
+    "output_tokens": 105,
+    "latency_s": 0.64,
+    "route": "retrieval",
+    "retrieved": [
+      "kb-012",
+      "kb-010",
+      "kb-011"
+    ]
+  }
+]

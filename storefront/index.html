@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Brew — Storefront</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="offer-banner" id="offerBanner" role="region" aria-label="Active offer" hidden>
+    <div class="offer-inner">
+      <span class="offer-title" id="offerTitle"></span>
+      <span class="offer-code-wrap">
+        Use code <strong class="offer-code" id="offerCode"></strong>
+        <button type="button" class="offer-copy-btn" id="copyOfferBtn">Copy Code</button>
+      </span>
+      <span class="offer-note" id="offerNote"></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="?product=classic-cold-brew">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8h1a4 4 0 0 1 0 8h-1" />
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+            <line x1="6" y1="2" x2="6" y2="4" />
+            <line x1="10" y1="2" x2="10" y2="4" />
+            <line x1="14" y1="2" x2="14" y2="4" />
+          </svg>
+        </span>
+        <span class="brand-name">Daily Brew</span>
+      </a>
+      <nav class="product-nav" aria-label="Products">
+        <a class="nav-link" data-slug="classic-cold-brew" href="?product=classic-cold-brew">Classic</a>
+        <a class="nav-link" data-slug="hazelnut-cold-brew" href="?product=hazelnut-cold-brew">Hazelnut</a>
+        <button type="button" class="nav-link cart-toggle-btn" id="cartToggleBtn" aria-expanded="false">
+          Cart (<span id="cartCount">0</span>)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" hidden>
+    <div class="cart-drawer-header">
+      <h2>Your Cart</h2>
+      <button type="button" class="qty-btn" id="closeCartBtn" aria-label="Close cart">×</button>
+    </div>
+    <p class="cart-note">Standalone storefront preview — use the main Daily Brew checkout page to sign in and place an order.</p>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter" hidden>
+      <div class="cart-total-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">₹0</strong>
+      </div>
+      <button type="button" class="btn-secondary" id="clearCartBtn">Clear Cart</button>
+    </div>
+  </aside>
+
+  <main class="page-main">
+    <section class="error-card" id="errorState" role="alert" hidden>
+      <h1 id="errorTitle"></h1>
+      <p id="errorMessage"></p>
+      <a class="btn-primary" href="?product=classic-cold-brew">View Classic Cold Brew</a>
+    </section>
+
+    <div class="product-shell" id="productContent" hidden>
+      <section class="hero-grid">
+        <div class="media-card">
+          <div class="detail-main-frame">
+            <img
+              id="productMainImage"
+              src="assets/classic-cold-brew.jpg"
+              alt="Daily Brew Classic Cold Brew"
+              class="detail-main-photo"
+            />
+          </div>
+          <div class="detail-thumbs" id="productGallery" aria-label="Product image gallery"></div>
+          <p class="media-caption" id="packInfo"></p>
+        </div>
+
+        <div class="buy-card">
+          <span class="product-badge" id="productBadge"></span>
+          <h1 class="product-title" id="productName"></h1>
+          <p class="product-subtitle" id="productSubtitle"></p>
+
+          <div class="price-row">
+            <span class="price-selling" id="productPrice"></span>
+            <span class="price-mrp" id="productMrp"></span>
+            <span class="price-discount" id="productDiscount"></span>
+          </div>
+
+          <p class="product-description" id="productDescription"></p>
+
+          <div class="purchase-controls">
+            <div class="qty-picker" aria-label="Quantity selector">
+              <button type="button" class="qty-btn" id="qtyDec" aria-label="Decrease quantity">−</button>
+              <span class="qty-value" id="qtyValue">1</span>
+              <button type="button" class="qty-btn" id="qtyInc" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" class="btn-primary add-cart-btn" id="addToCartBtn"></button>
+          </div>
+          <p class="cart-feedback" id="cartFeedback" role="status" hidden></p>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2 class="section-title">Why You'll Love It</h2>
+        <div class="benefits-grid" id="benefitsList"></div>
+      </section>
+
+      <section class="content-section two-col">
+        <div class="info-card">
+          <h2 class="section-title">Ingredients</h2>
+          <ul class="bullet-list" id="ingredientsList"></ul>
+          <p class="nutrition-note" id="nutritionNote"></p>
+        </div>
+        <div class="info-card">
+          <h2 class="section-title">How to Serve</h2>
+          <ol class="step-list" id="serveList"></ol>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-list" id="faqList"></div>
+      </section>
+
+      <section class="content-section">
+        <h2 class="section-title">Customer Reviews</h2>
+        <div class="reviews-grid" id="reviewsList"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Daily Brew · Crafted for cold-brew lovers across India</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
